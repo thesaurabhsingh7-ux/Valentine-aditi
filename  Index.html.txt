@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditi ❤️ Saurabh</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  background:linear-gradient(180deg,#ff9a9e,#fad0c4);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family:'Poppins',sans-serif;
+}
+
+.container{
+  width:100%;
+  max-width:360px;
+  padding:20px;
+  text-align:center;
+  z-index:2;
+}
+
+h1,h2{
+  font-family:'Pacifico',cursive;
+  color:#fff;
+}
+
+h1{font-size:2.2rem;margin-bottom:30px;animation:pop 1s}
+h2{font-size:2rem;margin-bottom:10px}
+
+.buttons{position:relative;height:140px}
+
+button{
+  border:none;
+  border-radius:30px;
+  padding:14px 30px;
+  font-size:1.1rem;
+  cursor:pointer;
+  transition:.3s;
+}
+
+#yesBtn{
+  background:#ff4d6d;
+  color:#fff;
+  box-shadow:0 10px 20px rgba(0,0,0,.25);
+}
+
+#noBtn{
+  background:#fff;
+  color:#ff4d6d;
+  position:absolute;
+  left:50%;
+  top:70px;
+  transform:translateX(-50%);
+}
+
+.popup{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#fff;
+  color:#ff4d6d;
+  padding:10px 14px;
+  border-radius:14px;
+  font-size:.8rem;
+  opacity:0;
+  transition:.4s;
+}
+.popup.show{opacity:1}
+
+.corner{
+  position:fixed;
+  top:14px;
+  left:14px;
+  background:#fff;
+  color:#ff4d6d;
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:.75rem;
+  animation:bounce 2s infinite;
+  display:none;
+}
+
+.note{
+  background:rgba(255,255,255,.92);
+  color:#ff4d6d;
+  padding:15px;
+  border-radius:16px;
+  font-size:.85rem;
+  margin-top:16px;
+  min-height:180px;
+}
+
+.small-note{
+  font-size:.7rem;
+  opacity:.75;
+  margin-top:8px;
+}
+
+canvas{
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+#celebration{display:none;color:#fff}
+
+#mute{
+  position:fixed;
+  top:14px;
+  right:14px;
+  background:#fff;
+  border:none;
+  border-radius:50%;
+  padding:8px;
+  font-size:1rem;
+}
+
+@keyframes pop{
+  from{transform:scale(.5);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+</style>
+</head>
+
+<body> <div id="lockScreen" style="
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:linear-gradient(180deg,#ff9a9e,#fad0c4);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+">
+  <div style="text-align:center;padding:20px;">
+    <h1 style="
+      font-family:'Pacifico',cursive;
+      color:white;
+      font-size:2.2rem;
+      margin-bottom:20px;
+    ">
+      Only Saurabh’s Aditi 💖
+    </h1>
+
+    <p style="
+      color:white;
+      font-size:0.95rem;
+      opacity:0.9;
+      margin-bottom:30px;
+    ">
+      This page is locked for everyone else 😌
+    </p>
+
+    <button id="unlockBtn" style="
+      border:none;
+      padding:14px 32px;
+      border-radius:30px;
+      font-size:1.1rem;
+      background:#ff4d6d;
+      color:white;
+      box-shadow:0 10px 20px rgba(0,0,0,0.25);
+      cursor:pointer;
+    ">
+      Unlock ❤️
+    </button>
+  </div>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<button id="mute">🔊</button>
+
+<div class="container" id="main">
+  <h1>Will you be my Valentine, Aditi? 💖</h1>
+  <div class="buttons">
+    <button id="yesBtn">Yes ❤️</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<div class="popup" id="popup">Nice try, Aditi 😌<br>Saurabh loves you a lot 💕</div>
+
+<div class="container" id="celebration">
+  <h2>Congratulations! 🎉</h2>
+  <p>Now you and Saurabh are together forever.<br>No one can apart you 💞</p>
+
+  <div class="note" id="typed"></div>
+
+  <div class="small-note">
+    Proof that random Instagram strangers aren’t always random 💫<br>
+    If you would be sending photos, I would have added it 📸❤️
+  </div>
+
+  <p style="margin-top:12px;font-size:.75rem;opacity:.8">
+    Screenshot this — proof you said yes 😌
+  </p>
+</div>
+
+<div class="corner" id="corner">
+  Don’t forget the treatment… you haven’t started it 😄
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3">
+</audio>
+
+<script>
+/* Buttons */
+const noBtn=document.getElementById("noBtn");
+const yesBtn=document.getElementById("yesBtn");
+const popup=document.getElementById("popup");
+const main=document.getElementById("main");
+const celebration=document.getElementById("celebration");
+const music=document.getElementById("music");
+const corner=document.getElementById("corner");
+const mute=document.getElementById("mute");
+
+let scale=1,taps=0;
+
+function dodge(){
+  noBtn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*80-40}px)`;
+  scale+=.12;
+  yesBtn.style.transform=`scale(${scale})`;
+  popup.classList.add("show");
+  setTimeout(()=>popup.classList.remove("show"),900);
+}
+
+noBtn.onmouseover=dodge;
+noBtn.onclick=dodge;
+
+yesBtn.onclick=()=>{
+  main.style.display="none";
+  celebration.style.display="block";
+  corner.style.display="block";
+  music.play();
+  startHearts();
+  typeWriter();
+};
+
+mute.onclick=()=>{
+  music.muted=!music.muted;
+  mute.textContent=music.muted?"🔇":"🔊";
+};
+
+/* Typewriter */
+const text=`I think I got lucked out meeting such a cool random stranger like you.
+You’re too funny.
+Sorry for the rough start — I really thought we wouldn’t talk after that pic!
+You were a little wild too… but who cares 😄
+Thanks for being there 💖`;
+
+let i=0;
+function typeWriter(){
+  if(i<text.length){
+    document.getElementById("typed").innerHTML+=text[i];
+    i++;setTimeout(typeWriter,32);
+  }
+}
+
+/* Easter Egg */
+document.body.addEventListener("click",()=>{
+  taps++;
+  if(taps===5) alert("Okay okay… you’re DEFINITELY my Valentine now 💖");
+});
+
+/* Heart Fireworks */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+let hearts=[];
+
+function heart(x,y,s){
+  for(let t=0;t<Math.PI*2;t+=0.2){
+    hearts.push({
+      x:x+16*Math.pow(Math.sin(t),3)*s,
+      y:y-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*s,
+      life:80
+    });
+  }
+}
+
+function startHearts(){
+  setInterval(()=>heart(Math.random()*canvas.width,Math.random()*canvas.height/2,1.2),900);
+}
+
+function animate(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  hearts.forEach((p,i)=>{
+    p.life--;
+    ctx.fillStyle=`rgba(255,77,109,${p.life/80})`;
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,2,0,Math.PI*2);
+    ctx.fill();
+    if(p.life<=0) hearts.splice(i,1);
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+onresize=()=>{canvas.width=innerWidth;canvas.height=innerHeight};
+</script>
+
+</body>
+</html>
